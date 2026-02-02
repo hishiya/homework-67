@@ -80,15 +80,15 @@ router.get('/batch', async (req, res) => {
         const db = getDB();
         const collection = db.collection('items');
 
-        const batchSize = parseInt(req.query.batchSize) || 10; // Розмір пакету
-        const cursor = collection.find(); // Отримуємо курсор
+        const batchSize = parseInt(req.query.batchSize) || 10; 
+        const cursor = collection.find(); 
         const items = [];
         let count = 0;
 
         while (await cursor.hasNext() && count < batchSize) {
-            const doc = await cursor.next(); // Отримуємо наступний документ
-            items.push(doc); // Додаємо документ в масив
-            count++; // Збільшуємо лічильник
+            const doc = await cursor.next(); 
+            items.push(doc); 
+            count++; 
         }
 
         res.json({
